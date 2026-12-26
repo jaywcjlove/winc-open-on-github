@@ -1,4 +1,10 @@
-# Open On GitHub
+<div align="center" markdown="1">
+  <img alt="Open On GitHub" src="https://github.com/user-attachments/assets/b0173040-eb7a-469d-8088-b11aad1483a5">
+</div>
+<br/><br/>
+
+Open On GitHub
+===
 
 [English](README.md) · 简体中文
 
