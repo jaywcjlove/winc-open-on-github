@@ -1,0 +1,22 @@
+# Changelog
+
+## 1.2.1
+
+- Keep one file tree item, Open On Github, because Open In Default Browser opened the same page.
+
+## 1.2.0
+
+- The status bar GitHub button always opens the repository home page.
+- File tree menu items open the selected file or folder page, such as `blob/<branch>/docs/feedback.zh.md`.
+
+## 1.1.0
+
+- Open the selected file or folder on GitHub from the file tree, tab and editor menus.
+- Open On Github uses the selected path, such as `blob/<branch>/docs/feedback.zh.md`, instead of the repository home.
+- Add a GitHub icon button to the status bar. It opens the current file.
+
+## 1.0.0
+
+- Show file menu items only for GitHub projects.
+- Open In Default Browser opens the selected file on GitHub.
+- Open On Github, at the bottom of the file menu, opens the repository home page.

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "open.on-github",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "1.2.1",
+  "winc": ">=0.3.978",
+  "license": "MIT",
+  "permissions": [
+    { "kind": "process", "command": "sh" },
+    { "kind": "process", "command": "powershell" },
+    { "kind": "process", "command": "git" }
+  ],
+  "requires": [
+    {
+      "program": "git",
+      "message": "%requires.git%",
+      "url": "https://git-scm.com/downloads"
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "open-file",
+        "title": "%command.openFile%",
+        "shell": false,
+        "command": "sh",
+        "args": [
+          "${plugin:dir}/scripts/open-path.sh",
+          "${file:path}"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "platforms": ["macos", "linux"],
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"]
+        }
+      },
+      {
+        "id": "open-file",
+        "title": "%command.openFile%",
+        "shell": false,
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "${plugin:dir}/scripts/open-path.ps1",
+          "${file:path}"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "platforms": ["windows"],
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"]
+        }
+      },
+      {
+        "id": "open-repo",
+        "title": "%command.openRepo%",
+        "shell": false,
+        "command": "sh",
+        "args": [
+          "${plugin:dir}/scripts/open-path.sh"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "platforms": ["macos", "linux"],
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"]
+        }
+      },
+      {
+        "id": "open-repo",
+        "title": "%command.openRepo%",
+        "shell": false,
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "${plugin:dir}/scripts/open-path.ps1"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "platforms": ["windows"],
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"]
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "open.on-github.open-file",
+        "where": ["file", "folder", "tab", "editor"],
+        "title": "%command.openFile%",
+        "icon": "winc:link",
+        "position": "end",
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"]
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "open.on-github.open-repo",
+        "where": "statusBar",
+        "title": "%button.github%",
+        "icon": "icons/github.svg",
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.name": "Open On GitHub",
+  "plugin.description": "When the project is hosted on GitHub, open the file page from the file tree and the repository home from the status bar.",
+  "command.openFile": "Open On Github",
+  "command.openRepo": "Open Repository On Github",
+  "button.github": "Open On Github",
+  "requires.git": "Opening GitHub pages needs Git to read the repository remote."
+}
