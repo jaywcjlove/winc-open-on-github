@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Move the plugin into `plugins/open-on-github` for Winc Registry.
+
 ## 1.2.1
 
 - Keep one file tree item, Open On Github, because Open In Default Browser opened the same page.
