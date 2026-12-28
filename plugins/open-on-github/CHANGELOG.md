@@ -5,7 +5,7 @@
 - Change the plugin ID to `jaywcjlove.open-on-github`.
 - Run the Windows commands with `-ExecutionPolicy Bypass`, so the scripts start when the default policy blocks `.ps1` files.
 - When `origin` is missing, keep looking through the other remotes on Windows PowerShell 5.1.
-- Add a GitHub button on the file tree header, so the repository home stays reachable when no file is open.
+- Document that the status bar GitHub icon appears after a file is open.
 
 ## 1.2.2
 

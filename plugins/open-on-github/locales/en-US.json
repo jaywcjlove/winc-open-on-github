@@ -1,6 +1,6 @@
 {
   "plugin.name": "Open On GitHub",
-  "plugin.description": "When the project is hosted on GitHub, open the file page from the file tree and the repository home from the GitHub icon.",
+  "plugin.description": "When the project is hosted on GitHub, open the file page from the file tree and the repository home from the status bar.",
   "command.openFile": "Open On Github",
   "command.openRepo": "Open Repository On Github",
   "button.github": "Open On Github",

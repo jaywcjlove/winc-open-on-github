@@ -122,16 +122,6 @@
           "projectFiles": [".git"],
           "gitHosts": ["github.com"]
         }
-      },
-      {
-        "command": "jaywcjlove.open-on-github.open-repo",
-        "where": "sidebar",
-        "title": "%button.github%",
-        "icon": "icons/github.svg",
-        "when": {
-          "projectFiles": [".git"],
-          "gitHosts": ["github.com"]
-        }
       }
     ]
   }
