@@ -2,11 +2,11 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
   "type": "declarative",
-  "id": "open.on-github",
+  "id": "jaywcjlove.open-on-github",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "1.2.2",
-  "winc": ">=0.3.978",
+  "version": "1.2.3",
+  "winc": ">=0.3.1030",
   "license": "MIT",
   "permissions": [
     { "kind": "process", "command": "sh" },
@@ -47,6 +47,8 @@
         "args": [
           "-NoProfile",
           "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
           "-File",
           "${plugin:dir}/scripts/open-path.ps1",
           "${file:path}"
@@ -83,6 +85,8 @@
         "args": [
           "-NoProfile",
           "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
           "-File",
           "${plugin:dir}/scripts/open-path.ps1"
         ],
@@ -97,7 +101,7 @@
     ],
     "menus": [
       {
-        "command": "open.on-github.open-file",
+        "command": "jaywcjlove.open-on-github.open-file",
         "where": ["file", "folder", "tab", "editor"],
         "title": "%command.openFile%",
         "icon": "winc:link",
@@ -110,8 +114,18 @@
     ],
     "buttons": [
       {
-        "command": "open.on-github.open-repo",
+        "command": "jaywcjlove.open-on-github.open-repo",
         "where": "statusBar",
+        "title": "%button.github%",
+        "icon": "icons/github.svg",
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"]
+        }
+      },
+      {
+        "command": "jaywcjlove.open-on-github.open-repo",
+        "where": "sidebar",
         "title": "%button.github%",
         "icon": "icons/github.svg",
         "when": {

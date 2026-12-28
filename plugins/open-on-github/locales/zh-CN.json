@@ -1,6 +1,6 @@
 {
   "plugin.name": "Open On GitHub",
-  "plugin.description": "当项目托管在 GitHub 上时，从文件树打开文件详情页，从状态栏打开仓库主页。",
+  "plugin.description": "当项目托管在 GitHub 上时，从文件树打开文件详情页，从 GitHub 图标打开仓库主页。",
   "command.openFile": "Open On Github",
   "command.openRepo": "Open Repository On Github",
   "button.github": "Open On Github",

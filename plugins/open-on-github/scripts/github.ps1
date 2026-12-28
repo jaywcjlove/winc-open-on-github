@@ -3,6 +3,24 @@ function Fail([string]$Message) {
   exit 1
 }
 
+function Invoke-Git {
+  param(
+    [Parameter(ValueFromRemainingArguments = $true)]
+    [string[]]$GitArgs
+  )
+
+  # Windows PowerShell 5.1 turns native stderr into a terminating error when
+  # $ErrorActionPreference is Stop. Keep Git lookups running so a missing
+  # origin can fall through to the other remotes.
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    & git @GitArgs 2>$null
+  } finally {
+    $ErrorActionPreference = $prev
+  }
+}
+
 function Get-GitHubRepo([string]$Url) {
   if ($Url -match '^([a-z][a-z0-9+.-]*://)?([^@/]+@)?(www\.|ssh\.)?github\.com(:[0-9]+)?[:/]([^/]+/[^/]+?)(\.git)?/*$') {
     return $Matches[5]
@@ -11,13 +29,20 @@ function Get-GitHubRepo([string]$Url) {
 }
 
 function Get-GitHubRemoteUrl {
-  $origin = git remote get-url origin 2>$null
-  if ($origin) {
-    return $origin
+  $remotes = @(Invoke-Git remote | Where-Object { $_ })
+
+  if ($remotes -contains 'origin') {
+    $origin = Invoke-Git remote get-url origin
+    if ($origin) {
+      return $origin
+    }
   }
 
-  foreach ($name in @(git remote)) {
-    $url = git remote get-url $name
+  foreach ($name in $remotes) {
+    if ($name -eq 'origin') {
+      continue
+    }
+    $url = Invoke-Git remote get-url $name
     if (Get-GitHubRepo $url) {
       return $url
     }
@@ -27,7 +52,7 @@ function Get-GitHubRemoteUrl {
 }
 
 function Require-GitHubRepo {
-  git rev-parse --is-inside-work-tree *> $null
+  Invoke-Git rev-parse --is-inside-work-tree *> $null
   if ($LASTEXITCODE) {
     Fail 'This folder is not a Git repository.'
   }
@@ -44,12 +69,12 @@ function Require-GitHubRepo {
 }
 
 function Get-CurrentRef {
-  $branch = git symbolic-ref --short -q HEAD
+  $branch = Invoke-Git symbolic-ref --short -q HEAD
   if ($branch) {
     return $branch
   }
 
-  $sha = git rev-parse -q --verify HEAD
+  $sha = Invoke-Git rev-parse -q --verify HEAD
   if (-not $sha) {
     Fail 'This repository has no commits yet.'
   }
