@@ -26,7 +26,39 @@
       "linux": "${plugin:dir}/.winc-bin/open-on-github",
       "windows": "${plugin:dir}/.winc-bin/open-on-github.exe"
     },
-    "platforms": ["macos", "linux", "windows"]
+    "platforms": ["macos", "linux", "windows"],
+    "binaries": {
+      "macos-arm64": {
+        "url": "https://github.com/jaywcjlove/winc-open-on-github/releases/download/native-v1.3.0/open-on-github-macos-arm64.zip",
+        "sha256": "4093a70995c278d2ea134d5320d451b0d6d4930749ee743e231fea8dbc0d9668",
+        "size": 264683
+      },
+      "macos-x64": {
+        "url": "https://github.com/jaywcjlove/winc-open-on-github/releases/download/native-v1.3.0/open-on-github-macos-x64.zip",
+        "sha256": "038069b4fbde33218991bd21b8868f87dcd2ae5bdf42e4b7ca26126ada90beff",
+        "size": 286757
+      },
+      "linux-arm64": {
+        "url": "https://github.com/jaywcjlove/winc-open-on-github/releases/download/native-v1.3.0/open-on-github-linux-arm64.zip",
+        "sha256": "552a9baaceb3864d92d3edb18d8cf7b77a34afd4c550fc68d42167a4b8a4bb5e",
+        "size": 278557
+      },
+      "linux-x64": {
+        "url": "https://github.com/jaywcjlove/winc-open-on-github/releases/download/native-v1.3.0/open-on-github-linux-x64.zip",
+        "sha256": "fde1f0ba70541937c81e206db28af85ea3719a5fb61526ba809cb3236b147aa4",
+        "size": 298398
+      },
+      "windows-arm64": {
+        "url": "https://github.com/jaywcjlove/winc-open-on-github/releases/download/native-v1.3.0/open-on-github-windows-arm64.zip",
+        "sha256": "f4b7ed7c17df4bba79594b78d0b9ffb857d09d963ccbc24dbfbc7816d4267cb1",
+        "size": 227864
+      },
+      "windows-x64": {
+        "url": "https://github.com/jaywcjlove/winc-open-on-github/releases/download/native-v1.3.0/open-on-github-windows-x64.zip",
+        "sha256": "3320a8cf45aa457bd3cb61c9241eb87099dbf994099b72537232ace4d244f2d8",
+        "size": 244864
+      }
+    }
   },
   "contributes": {
     "menus": [
