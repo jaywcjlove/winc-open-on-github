@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Run one native program on macOS, Linux and Windows instead of shell and PowerShell scripts.
+- Read Git remotes through Winc, including a repository that has no `origin`.
+- Require Winc 0.4.0 or later. Community code plugins appear in the marketplace of Winc versions later than 0.4.0.
+
 ## 1.2.3
 
 - Change the plugin ID to `jaywcjlove.open-on-github`.

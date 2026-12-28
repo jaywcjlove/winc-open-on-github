@@ -20,10 +20,11 @@ These entries appear only when the project folder contains `.git` and the `origi
 | Program | Used for | macOS and Linux | Windows |
 | --- | --- | --- | --- |
 | git | reading the remote, branch and file path | `xcode-select --install` or `brew install git`, `sudo apt install git` | `winget install --id Git.Git` |
-| sh | running the commands | included | not needed |
-| PowerShell | running the commands | not needed | included in Windows |
+| Winc | running the plugin | 0.4.0 or later | 0.4.0 or later |
 
-On Linux, opening the browser uses `xdg-open`. Only github.com is supported.
+The plugin is one native program. Winc downloads the build for the current system when the plugin is installed from the marketplace, Git, a folder or a ZIP. Only github.com is supported.
+
+Community code plugins appear in the marketplace of Winc versions later than 0.4.0.
 
 ## Commands
 
@@ -34,9 +35,19 @@ On Linux, opening the browser uses `xdg-open`. Only github.com is supported.
 
 Owner and repository are read from `origin`, or from the first github.com remote when `origin` is missing. HTTPS, `git@github.com:owner/repo` and `ssh://` forms are understood, with or without `.git`.
 
+## Data
+
+The program reads the open project path, the selected file or folder path, Git remote names and URLs, the current branch or commit, and the path of that selection inside the repository. It does not store data. It asks Winc to open the resulting `https://github.com/...` address in the system browser, and it does not send repository data to any other service.
+
 ## Load the plugin
 
-In Winc, open **Settings → Plugins → Add Plugin → Load Development Plugin** and choose `plugins/open-on-github`.
+In Winc, open **Settings → Plugins → Add Plugin → Load Development Plugin** and choose `plugins/open-on-github`. A folder loaded in place does not download the release archives. Build the program and copy it to `.winc-bin/open-on-github`, or `.winc-bin/open-on-github.exe` on Windows:
+
+```sh
+cargo build --release --manifest-path plugins/open-on-github/Cargo.toml
+mkdir -p plugins/open-on-github/.winc-bin
+cp plugins/open-on-github/target/release/open-on-github plugins/open-on-github/.winc-bin/
+```
 
 ## Known limits
 

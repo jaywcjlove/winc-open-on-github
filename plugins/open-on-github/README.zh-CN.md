@@ -20,10 +20,11 @@ Open On GitHub
 | 程序 | 用途 | macOS 与 Linux | Windows |
 | --- | --- | --- | --- |
 | git | 读取远程地址、当前分支和文件路径 | `xcode-select --install` 或 `brew install git`，`sudo apt install git` | `winget install --id Git.Git` |
-| sh | 运行命令 | 系统自带 | 不需要 |
-| PowerShell | 运行命令 | 不需要 | Windows 自带 |
+| Winc | 运行插件 | 0.4.0 或更高版本 | 0.4.0 或更高版本 |
 
-在 Linux 上通过 `xdg-open` 打开浏览器。仅支持 github.com。
+插件是一份原生程序。从插件市场、Git、文件夹或 ZIP 安装时，Winc 会下载当前系统对应的构建。仅支持 github.com。
+
+社区代码插件会出现在高于 0.4.0 的 Winc 插件市场中。
 
 ## 命令
 
@@ -34,9 +35,19 @@ Open On GitHub
 
 所有者和仓库名称取自 `origin`；没有 `origin` 时，取第一个位于 github.com 的远程地址。支持 HTTPS、`git@github.com:owner/repo` 和 `ssh://` 形式，带或不带 `.git` 均可。
 
+## 数据
+
+程序会读取当前项目路径、所选文件或文件夹路径、Git 远程名称和地址、当前分支或提交，以及该选择在仓库内的路径。程序不保存数据。它请 Winc 在系统浏览器中打开生成的 `https://github.com/...` 地址，不会把仓库数据发给其他服务。
+
 ## 加载插件
 
-在 Winc 中打开 **设置 → 插件 → 添加插件 → 加载开发插件**，选择 `plugins/open-on-github`。
+在 Winc 中打开 **设置 → 插件 → 添加插件 → 加载开发插件**，选择 `plugins/open-on-github`。就地加载的文件夹不会下载发布压缩包。请先编译程序，再复制到 `.winc-bin/open-on-github`；Windows 上复制为 `.winc-bin/open-on-github.exe`：
+
+```sh
+cargo build --release --manifest-path plugins/open-on-github/Cargo.toml
+mkdir -p plugins/open-on-github/.winc-bin
+cp plugins/open-on-github/target/release/open-on-github plugins/open-on-github/.winc-bin/
+```
 
 ## 已知限制
 

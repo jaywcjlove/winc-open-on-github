@@ -1,16 +1,16 @@
 {
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
-  "type": "declarative",
+  "type": "code",
   "id": "jaywcjlove.open-on-github",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "1.2.3",
-  "winc": ">=0.3.1030",
+  "version": "1.3.0",
+  "winc": ">=0.4.0",
   "license": "MIT",
   "permissions": [
-    { "kind": "process", "command": "sh" },
-    { "kind": "process", "command": "powershell" },
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/open-on-github" },
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/open-on-github.exe" },
     { "kind": "process", "command": "git" }
   ],
   "requires": [
@@ -20,88 +20,18 @@
       "url": "https://git-scm.com/downloads"
     }
   ],
+  "main": {
+    "command": {
+      "macos": "${plugin:dir}/.winc-bin/open-on-github",
+      "linux": "${plugin:dir}/.winc-bin/open-on-github",
+      "windows": "${plugin:dir}/.winc-bin/open-on-github.exe"
+    },
+    "platforms": ["macos", "linux", "windows"]
+  },
   "contributes": {
-    "commands": [
-      {
-        "id": "open-file",
-        "title": "%command.openFile%",
-        "shell": false,
-        "command": "sh",
-        "args": [
-          "${plugin:dir}/scripts/open-path.sh",
-          "${file:path}"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [".git"],
-          "gitHosts": ["github.com"]
-        }
-      },
-      {
-        "id": "open-file",
-        "title": "%command.openFile%",
-        "shell": false,
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-ExecutionPolicy",
-          "Bypass",
-          "-File",
-          "${plugin:dir}/scripts/open-path.ps1",
-          "${file:path}"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "platforms": ["windows"],
-        "when": {
-          "projectFiles": [".git"],
-          "gitHosts": ["github.com"]
-        }
-      },
-      {
-        "id": "open-repo",
-        "title": "%command.openRepo%",
-        "shell": false,
-        "command": "sh",
-        "args": [
-          "${plugin:dir}/scripts/open-path.sh"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "platforms": ["macos", "linux"],
-        "when": {
-          "projectFiles": [".git"],
-          "gitHosts": ["github.com"]
-        }
-      },
-      {
-        "id": "open-repo",
-        "title": "%command.openRepo%",
-        "shell": false,
-        "command": "powershell",
-        "args": [
-          "-NoProfile",
-          "-NonInteractive",
-          "-ExecutionPolicy",
-          "Bypass",
-          "-File",
-          "${plugin:dir}/scripts/open-path.ps1"
-        ],
-        "cwd": "${project:root}",
-        "in": "background",
-        "platforms": ["windows"],
-        "when": {
-          "projectFiles": [".git"],
-          "gitHosts": ["github.com"]
-        }
-      }
-    ],
     "menus": [
       {
-        "command": "jaywcjlove.open-on-github.open-file",
+        "command": "main:jaywcjlove.open-on-github.open-file",
         "where": ["file", "folder", "tab", "editor"],
         "title": "%command.openFile%",
         "icon": "winc:link",
@@ -114,7 +44,7 @@
     ],
     "buttons": [
       {
-        "command": "jaywcjlove.open-on-github.open-repo",
+        "command": "main:jaywcjlove.open-on-github.open-repo",
         "where": "statusBar",
         "title": "%button.github%",
         "icon": "icons/github.svg",
