@@ -14,7 +14,7 @@ if (-not $File) {
   exit 0
 }
 
-$root = git rev-parse --show-toplevel
+$root = Invoke-Git rev-parse --show-toplevel
 if (-not [IO.Path]::IsPathRooted($File)) {
   $File = Join-Path (Get-Location).ProviderPath $File
 }
@@ -32,20 +32,20 @@ if ($item.PSIsContainer) {
   $kind = 'blob'
 }
 
-git -C $dir rev-parse --is-inside-work-tree *> $null
+Invoke-Git -C $dir rev-parse --is-inside-work-tree *> $null
 if ($LASTEXITCODE) {
   Fail 'This path is outside the Git repository.'
 }
 
-$fileRoot = git -C $dir rev-parse --show-toplevel
+$fileRoot = Invoke-Git -C $dir rev-parse --show-toplevel
 if ($fileRoot -ne $root) {
   Fail 'This path is outside the current project.'
 }
 
 if ($item.PSIsContainer) {
-  $rel = (git -C $item.FullName rev-parse --show-prefix).TrimEnd('/')
+  $rel = (Invoke-Git -C $item.FullName rev-parse --show-prefix).TrimEnd('/')
 } else {
-  $prefix = git -C $dir rev-parse --show-prefix
+  $prefix = Invoke-Git -C $dir rev-parse --show-prefix
   $rel = $prefix + $item.Name
 }
 

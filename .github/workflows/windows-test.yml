@@ -1,0 +1,87 @@
+name: Windows test
+
+on:
+  push:
+    branches: [windows-test]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run plugin scripts on Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Write-Host "PSVersion=$($PSVersionTable.PSVersion)"
+          if ($PSVersionTable.PSVersion.Major -ne 5) {
+            throw "Expected Windows PowerShell 5.1, got $($PSVersionTable.PSVersion)"
+          }
+
+          $script = Join-Path $PWD 'plugins\open-on-github\scripts\open-path.ps1'
+          $env:OPEN_ON_GITHUB_PRINT_ONLY = '1'
+
+          function New-TestRepo([string]$Name) {
+            $dir = Join-Path $env:RUNNER_TEMP $Name
+            New-Item -ItemType Directory -Path $dir | Out-Null
+            git -C $dir init -q
+            git -C $dir config user.email 'test@example.com'
+            git -C $dir config user.name 'test'
+            Set-Content -Path (Join-Path $dir 'readme.md') -Value 'hello'
+            git -C $dir add readme.md
+            git -C $dir commit -q -m 'init'
+            return $dir
+          }
+
+          function Invoke-Plugin([string]$Repo, [string]$File) {
+            Push-Location $Repo
+            try {
+              if ($File) {
+                $out = & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $script $File
+              } else {
+                $out = & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $script
+              }
+              if ($LASTEXITCODE) {
+                throw "plugin script failed with exit $LASTEXITCODE"
+              }
+              return ($out | Select-Object -Last 1)
+            } finally {
+              Pop-Location
+            }
+          }
+
+          # Default Windows policy blocks .ps1 files unless Bypass is set.
+          $blocked = $false
+          try {
+            & powershell -NoProfile -NonInteractive -ExecutionPolicy Restricted -File $script | Out-Null
+            if ($LASTEXITCODE) { $blocked = $true }
+          } catch {
+            $blocked = $true
+          }
+          if (-not $blocked) {
+            throw 'Restricted execution policy should block the script without Bypass'
+          }
+
+          $originRepo = New-TestRepo 'with-origin'
+          git -C $originRepo remote add origin 'git@github.com:jaywcjlove/winc-open-on-github.git'
+          $repoUrl = Invoke-Plugin $originRepo
+          if ($repoUrl -ne 'https://github.com/jaywcjlove/winc-open-on-github') {
+            throw "origin repo URL mismatch: $repoUrl"
+          }
+          $fileUrl = Invoke-Plugin $originRepo (Join-Path $originRepo 'readme.md')
+          if ($fileUrl -notmatch '^https://github.com/jaywcjlove/winc-open-on-github/blob/.+/readme.md$') {
+            throw "origin file URL mismatch: $fileUrl"
+          }
+
+          $upstreamRepo = New-TestRepo 'no-origin'
+          git -C $upstreamRepo remote add upstream 'https://github.com/jaywcjlove/winc-open-on-github.git'
+          $fallbackUrl = Invoke-Plugin $upstreamRepo
+          if ($fallbackUrl -ne 'https://github.com/jaywcjlove/winc-open-on-github') {
+            throw "fallback remote URL mismatch: $fallbackUrl"
+          }
+
+          Write-Host 'Windows tests passed'
+          Write-Host "repo=$repoUrl"
+          Write-Host "file=$fileUrl"
+          Write-Host "fallback=$fallbackUrl"
