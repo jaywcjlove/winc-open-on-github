@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Statically link the Windows C runtime, so the program starts without the Visual C++ redistributable.
+
 ## 1.3.0
 
 - Run one native program on macOS, Linux and Windows instead of shell and PowerShell scripts.

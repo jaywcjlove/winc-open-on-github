@@ -125,6 +125,15 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then ext=".exe"; fi
           mkdir -p stage
           cp "plugins/open-on-github/target/$TARGET/release/$BINARY$ext" "stage/"
+      - name: Check Windows runtime
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bytes = [IO.File]::ReadAllBytes("stage/$env:BINARY.exe")
+          $text = [Text.Encoding]::ASCII.GetString($bytes)
+          if ($text.Contains("VCRUNTIME140.dll")) {
+            throw "Windows binary still depends on VCRUNTIME140.dll"
+          }
       - name: Self-test
         if: matrix.selftest
         run: |
