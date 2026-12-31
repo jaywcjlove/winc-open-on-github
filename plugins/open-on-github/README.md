@@ -1,7 +1,6 @@
 <div align="center" markdown="1">
   <img alt="Open On GitHub" src="https://github.com/user-attachments/assets/13476b1b-82b1-412b-ae32-6b6d611bce6f">
 </div>
-<br/><br/>
 
 Open On GitHub
 ===
