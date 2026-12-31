@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Add Open Repository On Github below Open On Github in the context menus. It opens the repository home page.
+- Add the Show menu icons setting. Turn it off to hide the icons before the menu items.
+- Translate the menu items and the status bar tooltip into Simplified Chinese.
+
 ## 1.3.1
 
 - Statically link the Windows C runtime, so the program starts without the Visual C++ redistributable.

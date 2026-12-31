@@ -8,10 +8,10 @@ Open On GitHub
 
 English · [简体中文](README.zh-CN.md)
 
-When the open project is a GitHub repository, this plugin adds **Open On Github** at the bottom of the file tree menu, and a GitHub icon on the status bar at the bottom of the window:
+When the open project is a GitHub repository, this plugin adds **Open On Github** and **Open Repository On Github** at the bottom of the file tree menu, and a GitHub icon on the status bar at the bottom of the window:
 
 - **Open On Github** opens the selected file or folder on GitHub. A file uses `blob/<branch>/<path>`, and a folder uses `tree/<branch>/<path>`.
-- The status bar GitHub icon opens the repository home `https://github.com/<owner>/<repo>`.
+- **Open Repository On Github** and the status bar GitHub icon open the repository home `https://github.com/<owner>/<repo>`.
 
 These entries appear only when the project folder contains `.git` and the `origin` remote, or any remote when there is no `origin`, is on github.com.
 
@@ -31,9 +31,16 @@ Community code plugins appear in the marketplace of Winc versions later than 0.4
 | Command | What it does |
 | --- | --- |
 | Open On Github | Opens `https://github.com/<owner>/<repo>/blob/<branch>/<path>` for a file, or `tree/<branch>/<path>` for a folder. On a detached HEAD it uses the current commit. |
+| Open Repository On Github | Opens the repository home `https://github.com/<owner>/<repo>`. |
 | Status bar GitHub icon | Opens the repository home `https://github.com/<owner>/<repo>`. |
 
 Owner and repository are read from `origin`, or from the first github.com remote when `origin` is missing. HTTPS, `git@github.com:owner/repo` and `ssh://` forms are understood, with or without `.git`.
+
+## Settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Show menu icons | On | Shows an icon before the menu items. Turn it off on the plugin's page in Winc settings to hide them. |
 
 ## Data
 

@@ -5,7 +5,7 @@
   "id": "jaywcjlove.open-on-github",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "winc": ">=0.4.0",
   "license": "MIT",
   "permissions": [
@@ -61,6 +61,15 @@
     }
   },
   "contributes": {
+    "settings": [
+      {
+        "key": "showMenuIcons",
+        "title": "%setting.showMenuIcons.title%",
+        "description": "%setting.showMenuIcons.description%",
+        "type": "boolean",
+        "default": true
+      }
+    ],
     "menus": [
       {
         "command": "main:jaywcjlove.open-on-github.open-file",
@@ -70,7 +79,42 @@
         "position": "end",
         "when": {
           "projectFiles": [".git"],
-          "gitHosts": ["github.com"]
+          "gitHosts": ["github.com"],
+          "settings": { "showMenuIcons": true }
+        }
+      },
+      {
+        "command": "main:jaywcjlove.open-on-github.open-repo",
+        "where": ["file", "folder", "tab", "editor"],
+        "title": "%command.openRepo%",
+        "icon": "winc:globe",
+        "position": "end",
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"],
+          "settings": { "showMenuIcons": true }
+        }
+      },
+      {
+        "command": "main:jaywcjlove.open-on-github.open-file",
+        "where": ["file", "folder", "tab", "editor"],
+        "title": "%command.openFile%",
+        "position": "end",
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"],
+          "settings": { "showMenuIcons": false }
+        }
+      },
+      {
+        "command": "main:jaywcjlove.open-on-github.open-repo",
+        "where": ["file", "folder", "tab", "editor"],
+        "title": "%command.openRepo%",
+        "position": "end",
+        "when": {
+          "projectFiles": [".git"],
+          "gitHosts": ["github.com"],
+          "settings": { "showMenuIcons": false }
         }
       }
     ],

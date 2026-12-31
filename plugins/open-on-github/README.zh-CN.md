@@ -8,10 +8,10 @@ Open On GitHub
 
 [English](README.md) · 简体中文
 
-当前项目是 GitHub 仓库时，本插件会在文件树右键菜单最底部加入 **Open On Github**，并在编辑器底部的状态栏显示 GitHub 图标：
+当前项目是 GitHub 仓库时，本插件会在文件树右键菜单最底部加入 **在 GitHub 上打开** 和 **打开 GitHub 仓库主页**，并在编辑器底部的状态栏显示 GitHub 图标：
 
-- **Open On Github**：打开所选文件或文件夹的 GitHub 详情页。文件是 `blob/<分支>/<路径>`，文件夹是 `tree/<分支>/<路径>`。
-- 状态栏的 GitHub 图标打开仓库主页 `https://github.com/<所有者>/<仓库>`。
+- **在 GitHub 上打开**：打开所选文件或文件夹的 GitHub 详情页。文件是 `blob/<分支>/<路径>`，文件夹是 `tree/<分支>/<路径>`。
+- **打开 GitHub 仓库主页** 和状态栏的 GitHub 图标都会打开仓库主页 `https://github.com/<所有者>/<仓库>`。
 
 项目目录中含有 `.git`，且 `origin` 远程地址（没有 `origin` 时为任一远程地址）位于 github.com 时，这些入口才会出现。
 
@@ -30,10 +30,17 @@ Open On GitHub
 
 | 命令 | 作用 |
 | --- | --- |
-| Open On Github | 打开所选文件的 `https://github.com/<所有者>/<仓库>/blob/<分支>/<路径>`，或所选文件夹的 `tree/<分支>/<路径>`。处于分离 HEAD 时使用当前提交。 |
+| 在 GitHub 上打开 | 打开所选文件的 `https://github.com/<所有者>/<仓库>/blob/<分支>/<路径>`，或所选文件夹的 `tree/<分支>/<路径>`。处于分离 HEAD 时使用当前提交。 |
+| 打开 GitHub 仓库主页 | 打开仓库主页 `https://github.com/<所有者>/<仓库>`。 |
 | 状态栏 GitHub 图标 | 打开仓库主页 `https://github.com/<所有者>/<仓库>`。 |
 
 所有者和仓库名称取自 `origin`；没有 `origin` 时，取第一个位于 github.com 的远程地址。支持 HTTPS、`git@github.com:owner/repo` 和 `ssh://` 形式，带或不带 `.git` 均可。
+
+## 设置
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| 显示菜单图标 | 开启 | 在菜单项前显示图标。在 Winc 设置中本插件的页面关闭此项，即可隐藏这些图标。 |
 
 ## 数据
 
